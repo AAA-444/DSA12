@@ -1,0 +1,64 @@
+#include <stdio.h> 
+#include <stdlib.h>
+#define MAX 100
+int create(int);
+void display(int []);
+void linear_prob(int [], int, int);
+int main() {
+int a[MAX], num, key, i; 
+int ans = 1;
+printf("Collision handling by linear probing: \n"); 
+for(i = 0; i < MAX; i++) {
+a[i] = -1;
+}
+do {
+printf("\nEnter the data: "); 
+scanf("%4d", &num);
+key = create(num); 
+linear_prob(a, key, num);
+printf("\nDo you wish to continue? (1/0): "); 
+scanf("%d", &ans);
+} while(ans);
+display(a);
+}
+int create(int num) { 
+int key;
+key = num % 100; // Hash function: key is the remainder when divided by 100 
+return key;
+}
+void linear_prob(int a[MAX], int key, int num) { 
+int i;
+// If no collision, place the number at the hashed index 
+if (a[key] == -1) {
+a[key] = num; 
+return;
+}
+printf("\nCollision detected...\n");
+// If the position is already occupied, we perform linear probing 
+i = key;
+while (a[i] != -1) { // Continue probing until an empty spot is found
+i = (i + 1) % MAX; // Wrap around using modulo if we go past the end
+}
+a[i] = num; // Insert the number in the empty spot 
+printf("Collision avoided successfully using linear probing.\n");
+}
+void display(int a[MAX]) { 
+int i, choice;
+printf("1. Display all\n2. Filtered data\n"); 
+printf("Enter your choice: ");
+scanf("%d", &choice); 
+if(choice == 1) {
+printf("\nThe hash table is: \n"); 
+for(i = 0; i < MAX; i++) {
+printf("%.2d -> %d\n", i, a[i]);
+}
+}
+else {
+printf("\nThe filtered hash table is: \n"); 
+for(i = 0; i < MAX; i++) {
+if(a[i] != -1) {
+printf("%.2d -> %d\n", i, a[i]);
+}
+}
+}
+}
